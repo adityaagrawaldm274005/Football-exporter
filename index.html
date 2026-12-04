@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inflatable Balls Export Planner · HS 950662</title>
+<meta name="description" content="Interactive export business model for HS 950662 inflatable balls: market scorecard, volume, break-even, stress tests and market access, built on Trade Map data.">
+<style>
+:root{--ink:#12263a;--mute:#5e7080;--line:#cbd7de;--tint:#eef4f6;--teal:#0e7c86;--deep:#0e5e6f;--coral:#e8553a;--amber:#f2b134;--green:#2e9e6a;--bg:#f7fafb;--card:#fff;--rad:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:light}
+h1,h2,h3{font-family:Cambria,Georgia,"Times New Roman",serif;margin:0;line-height:1.2}
+header.top{background:var(--deep);color:#fff;padding:22px 20px 18px}
+header.top .in{max-width:1280px;margin:0 auto;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+header.top h1{font-size:26px}
+header.top p{margin:6px 0 0;color:#cfe6ea;max-width:720px;font-size:14px}
+header.top button{background:transparent;border:1px solid #7fb9c1;color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-size:13px}
+header.top button:hover{background:#ffffff1f}
+nav.steps{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.steps .in{max-width:1280px;margin:0 auto;padding:0 12px;display:flex;gap:2px}
+nav.steps a{padding:11px 12px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;border-bottom:3px solid transparent}
+nav.steps a:hover{color:var(--deep)}
+nav.steps a.on{color:var(--deep);border-bottom-color:var(--coral)}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.wrap>*,.grid2>*,.grid3>*{min-width:0}
+section.step{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px 22px;margin-bottom:18px;scroll-margin-top:58px}
+section.step h2{font-size:21px;display:flex;gap:10px;align-items:center}
+section.step h2 .n{background:var(--teal);color:#fff;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font:700 14px system-ui}
+.lead{color:var(--mute);margin:6px 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.scen{grid-template-columns:110px 1fr 76px}section.step{padding:16px 14px}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--tint);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font:700 22px Cambria,Georgia,serif;color:var(--teal)}
+.kpi.bad b{color:var(--coral)} .kpi.good b{color:var(--green)}
+.kpi span{font-size:12px;color:var(--mute)}
+.ctl{margin:12px 0}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.ctl label output{font-variant-numeric:tabular-nums;color:var(--deep)}
+.ctl small{color:var(--mute);font-size:12px;display:block}
+input[type=range]{width:100%;accent-color:var(--teal);margin:6px 0 0}
+input[type=number],select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--deep);color:#fff;text-align:right;padding:7px 8px;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+#rank td:nth-child(2),#rank th:nth-child(2),#split td:first-child{text-align:left}
+tr.pick td{background:#fde7e1}
+tr.tot td{background:var(--tint);font-weight:700}
+.tablewrap{overflow-x:auto}
+.bar{height:9px;background:#e3ebef;border-radius:5px;position:relative;min-width:70px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#9fb8c6}
+tr.pick .bar i{background:var(--coral)}
+.note{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.callout{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px}
+.callout.ok{background:#e4f4eb;border:1px solid #b9e0c9}
+.callout.warn{background:#fdf0d5;border:1px solid #f2d79a}
+.callout.bad{background:#fde7e1;border:1px solid #f4b9aa}
+.callout.info{background:var(--tint);border:1px solid var(--line)}
+.chip{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff;background:var(--teal)}
+.chip.sps{background:var(--amber);color:var(--ink)} .chip.lic{background:#5b7c99}
+aside.sum{position:sticky;top:58px;background:var(--ink);color:#fff;border-radius:var(--rad);padding:16px 18px}
+@media(max-width:980px){aside.sum{position:static;order:-1}}
+aside.sum h3{font-size:16px;color:var(--amber);margin-bottom:8px}
+aside.sum dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:7px 10px;font-size:13.5px}
+aside.sum dt{color:#b8cbd6} aside.sum dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+aside.sum hr{border:0;border-top:1px solid #34506a;margin:10px 0}
+.neg{color:#ff8f78}.pos{color:#7be0ac}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.pill.g{background:#7be0ac33;color:#7be0ac}.pill.r{background:#ff8f7833;color:#ff8f78}.pill.a{background:#f2b13433;color:#f2b134}
+.scen{display:grid;grid-template-columns:150px 1fr 84px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.scen .track{position:relative;height:16px;background:#eef4f6;border-radius:4px}
+.scen .track i{position:absolute;top:0;bottom:0;border-radius:3px}
+.scen .track u{position:absolute;top:-2px;bottom:-2px;width:1px;background:#12263a}
+.scen b{text-align:right;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin:8px 0}
+.route span{background:var(--tint);padding:6px 10px;border-radius:8px}
+.route em{font-style:normal;color:var(--mute)}
+footer{max-width:1280px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:12.5px}
+ul.tight{margin:6px 0;padding-left:18px} ul.tight li{margin:3px 0}
+.src{font-size:12px;color:var(--mute);margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <div><h1>Inflatable Balls Export Planner</h1>
+ <p>HS 950662 · India export business model. Change any input and the market choice, volume, break-even, stress tests and access view recalculate. Market evidence: ITC Trade Map (2016-2025) and UN Comtrade/WITS.</p></div>
+ <button id="reset" type="button">Reset to base plan</button>
+</div></header>
+<nav class="steps" aria-label="Steps"><div class="in">
+ <a href="#s1">1 Product</a><a href="#s2">2 Edge</a><a href="#s3">3 Market</a><a href="#s4">4 How much</a><a href="#s5">5 Money &amp; risk</a><a href="#s6">6 Access</a>
+</div></nav>
+<div class="wrap">
+<main>
+
+<section class="step" id="s1"><h2><span class="n">1</span>Product and code</h2>
+<p class="lead">What exactly are we exporting?</p>
+<div class="grid2"><div>
+<p><b>Inflatable PVC/TPU sports and play balls</b>: size-5 footballs, volleyballs, beach balls and kids' play balls, sold as private-label / OEM to importers and promotional-product distributors.</p>
+<p><span class="chip">HS 950662</span> Balls, inflatable (Chapter 95: toys, games, sports requisites). The 8-digit Indian ITC-HS line is taken from the shipping bill.</p>
+<p class="note">Why this product: low capital need, clusters in Jalandhar and Meerut, and importers in the UK and Australia already buy Indian balls.</p></div>
+<div><div class="kpis" id="s1k"></div>
+<p class="note">World imports fell in 2020, then rebounded to a 2022 high. Latest year in the download: 2025.</p></div></div>
+<div id="worldtrend"></div>
+</section>
+
+<section class="step" id="s2"><h2><span class="n">2</span>Edge: does India have a comparative advantage?</h2>
+<p class="lead">RCA = (India's exports of the product ÷ India's total exports) ÷ (world exports of the product ÷ world total exports). Above 1 means revealed advantage.</p>
+<div class="grid2"><div>
+<div class="ctl"><label for="i_ix">India exports of HS 950662 (US$ thousand)</label><input type="number" id="i_ix" min="1"></div>
+<div class="ctl"><label for="i_wx">World exports of HS 950662 (US$ thousand)</label><input type="number" id="i_wx" min="1"><small>2023 full-world figure used as proxy for 2024.</small></div>
+<div class="ctl"><label for="i_it">India total merchandise exports (US$ million)</label><input type="number" id="i_it" min="1"></div>
+<div class="ctl"><label for="i_wt">World total merchandise exports (US$ million)</label><input type="number" id="i_wt" min="1"></div>
+</div><div>
+<div class="kpis" id="s2k"></div>
+<div id="s2v"></div>
+</div></div>
+<h3 style="margin:16px 0 6px;font-size:16px">Unit value and rivals (2024, US$ per ball)</h3>
+<div class="tablewrap"><table id="rivals"></table></div>
+<p class="note">Export similarity = Finger-Kreinin index of destination mix against India's top-15 destinations (0 to 1).</p>
+<div class="src">Sources: UN Comtrade via WITS (2024), Trendeconomy (2023 world exports), WTO totals (rounded). Unit value = export value ÷ items.</div>
+</section>
+
+<section class="step" id="s3"><h2><span class="n">3</span>Market choice: which market first?</h2>
+<p class="lead">Candidates: 12 importers with at least US$25M imports in 2025 and a reported unit value. Each criterion is scaled 0-1 (growth capped at 15%, India share at 10%); the score is the weighted sum × 100.</p>
+<div class="grid2"><div>
+<div class="ctl"><label for="w0">Market size (imports 2025) <output id="o_w0"></output></label><input type="range" id="w0" min="0" max="100" step="5"></div>
+<div class="ctl"><label for="w1">5-year growth (CAGR 2020-25) <output id="o_w1"></output></label><input type="range" id="w1" min="0" max="100" step="5"></div>
+<div class="ctl"><label for="w2">Unit value (price headroom) <output id="o_w2"></output></label><input type="range" id="w2" min="0" max="100" step="5"></div>
+<div class="ctl"><label for="w3">India's share (existing foothold) <output id="o_w3"></output></label><input type="range" id="w3" min="0" max="100" step="5"></div>
+</div><div>
+<div class="ctl"><label for="topN">Markets to serve in year 1 <output id="o_topN"></output></label><input type="range" id="topN" min="1" max="3" step="1"><small>Top-scoring markets share volume in proportion to their import size.</small></div>
+<div id="chosen"></div></div></div>
+<div class="tablewrap"><table id="rank"></table></div>
+<h3 style="margin:16px 0 6px;font-size:16px">Robustness check: rank of today's top 5 under alternative weights</h3>
+<div class="tablewrap"><table id="robust"></table></div>
+<div id="robnote"></div>
+<h3 style="margin:16px 0 6px;font-size:16px">Imports of the chosen market(s), US$ million</h3>
+<div id="trend"></div>
+<div class="src">Sources: ITC Trade Map importing-economies download for HS 950662 (2016-2025); India's exports by destination and import unit values 2024 from UN Comtrade via WITS. Share = India exports 2024 ÷ market imports 2024.</div>
+</section>
+
+<section class="step" id="s4"><h2><span class="n">4</span>How much: volume in year 1</h2>
+<p class="lead">Bottom-up from capacity and season, checked against top-down from the target markets' imports.</p>
+<div class="grid2"><div>
+<div class="ctl"><label for="unitsWeek">Production (balls a week) <output id="o_unitsWeek"></output></label><input type="range" id="unitsWeek" min="500" max="20000" step="250"></div>
+<div class="ctl"><label for="weeks">Weeks of supply <output id="o_weeks"></output></label><input type="range" id="weeks" min="8" max="52" step="1"><small id="months"></small></div>
+<div class="ctl"><label for="months">…or set supply in months <output id="o_months"></output></label><input type="range" id="months" min="2" max="12" step="0.1"><small>Moves the weeks slider (1 month ≈ 4.3 weeks). UK/AU peak selling season is March to August.</small></div>
+<div class="ctl"><label for="sell">Sell-through (share of output sold) <output id="o_sell"></output></label><input type="range" id="sell" min="30" max="100" step="1"></div>
+<div class="ctl"><label for="td">Realistic share of target-market imports (top-down) <output id="o_td"></output></label><input type="range" id="td" min="0.1" max="3" step="0.05"></div>
+</div><div>
+<div class="kpis" id="s4k"></div>
+<div id="s4v"></div></div></div>
+<div class="tablewrap"><table id="split"></table></div>
+</section>
+
+<section class="step" id="s5"><h2><span class="n">5</span>Money and risk</h2>
+<p class="lead">Unit economics, break-even and stress tests. All figures in US$, FOB (buyer pays freight and duty).</p>
+<div class="grid2"><div>
+<div class="ctl"><label for="price">FOB price per ball <output id="o_price"></output></label><input type="range" id="price" min="1.5" max="6" step="0.05"><small id="pricehint"></small></div>
+<div class="ctl"><label for="cost">Variable cost per ball <output id="o_cost"></output></label><input type="range" id="cost" min="1" max="5" step="0.05"><small>Materials 1.60 · labour 0.45 · packing 0.20 · port handling 0.12 · QC/other 0.08 in the base plan.</small></div>
+<div class="ctl"><label for="comm">Payment / commission cost <output id="o_comm"></output></label><input type="range" id="comm" min="0" max="8" step="0.5"></div>
+<div class="ctl"><label for="fixed">Fixed costs per year <output id="o_fixed"></output></label><input type="range" id="fixed" min="20000" max="250000" step="1000"><small>Staff, marketing, moulds, certification, insurance, compliance rep, contingency.</small></div>
+</div><div>
+<div class="kpis" id="s5k"></div></div></div>
+<div id="verdict"></div>
+<div id="be"></div>
+<h3 style="margin:16px 0 6px;font-size:16px">Stress test</h3>
+<div class="grid2"><div>
+<div class="ctl"><label for="st_price">Pessimistic: price drop <output id="o_st_price"></output></label><input type="range" id="st_price" min="0" max="30" step="1"></div>
+<div class="ctl"><label for="st_vol">Pessimistic: volume (sell-through) drop <output id="o_st_vol"></output></label><input type="range" id="st_vol" min="0" max="60" step="1"></div>
+<div class="ctl"><label for="st_cost">Pessimistic: cost increase <output id="o_st_cost"></output></label><input type="range" id="st_cost" min="0" max="30" step="1"></div>
+<div class="ctl"><label for="st_fr">Pessimistic: freight / rerouting shock per ball <output id="o_st_fr"></output></label><input type="range" id="st_fr" min="0" max="1" step="0.05"></div>
+</div><div>
+<div class="ctl"><label for="up_price">Optimistic: price rise <output id="o_up_price"></output></label><input type="range" id="up_price" min="0" max="20" step="1"></div>
+<div class="ctl"><label for="up_sell">Optimistic: sell-through gain (points) <output id="o_up_sell"></output></label><input type="range" id="up_sell" min="0" max="30" step="1"></div>
+<div class="ctl"><label for="up_cost">Optimistic: cost saving <output id="o_up_cost"></output></label><input type="range" id="up_cost" min="0" max="20" step="1"></div>
+</div></div>
+<div id="scen"></div>
+<div id="s5v"></div>
+</section>
+
+<section class="step" id="s6"><h2><span class="n">6</span>Access: can we get in?</h2>
+<p class="lead">Tariffs, non-tariff measures, trade remedies and logistics. Tariff duty changes the price you can hold in the market (duty the buyer pays that rivals avoid).</p>
+<div class="grid2"><div>
+<div class="ctl"><label for="fta">Tariff preference status</label><select id="fta"><option value="1">FTAs applied (UK CETA, Australia ECTA)</option><option value="0">FTA preference not applied: MFN duty</option></select></div>
+<div class="ctl"><label for="absorb">Share of India's extra duty we absorb in price <output id="o_absorb"></output></label><input type="range" id="absorb" min="0" max="100" step="5"><small>Price cut = absorbed share × duty rate, to stay level with duty-free rivals.</small></div>
+<div class="ctl"><label for="entry">How we enter the market</label><select id="entry"><option value="pl">Private label / OEM to an importer (FOB)</option><option value="dist">Own brand via a distributor or wholesaler</option><option value="amz">Own brand on Amazon / e-commerce</option></select><small id="entryhint"></small></div>
+<div class="ctl"><label for="route">Sea route</label><select id="route"><option value="25">Suez route (UK about 25 days)</option><option value="38">Cape route (UK about 38 days)</option></select></div>
+</div><div>
+<div class="kpis" id="s6k"></div></div></div>
+<div class="tablewrap"><table id="tar"></table></div>
+<div id="s6v"></div>
+<div class="grid2" style="margin-top:14px"><div>
+<h3 style="font-size:16px;margin-bottom:6px">Non-tariff measures that matter</h3>
+<ul class="tight">
+<li><span class="chip">TBT</span> <b>Toy / product safety.</b> Balls for children under 14 are toys: EN 71 and UK Toys (Safety) Regulations (UKCA/CE mark); AS/NZS ISO 8124 in Australia. Test report and declaration of conformity before the first order.</li>
+<li><span class="chip">TBT</span> <b>Chemicals and labelling.</b> UK/EU REACH limits (phthalates, PAHs), GPSR/PSTI traceability, origin and importer marking.</li>
+<li><span class="chip sps">SPS</span> <b>Packaging biosecurity.</b> ISPM-15 treated pallets and clean containers for Australia. No SPS rules on the ball itself.</li>
+<li><span class="chip lic">LIC</span> <b>Licensing.</b> No import licence in the UK or Australia. India side: IEC and RCMC (EPCES); no export licence.</li></ul>
+<p><b>Trade remedies:</b> none found on HS 950662 in the UK or Australia (anti-dumping, countervailing, safeguards). Watch UK TRA and Australian ADC notices.</p>
+</div><div>
+<h3 style="font-size:16px;margin-bottom:6px">Logistics, risk and Plan B</h3>
+<div class="route"><span>Jalandhar / Meerut</span><em>→</em><span>Mundra / Nhava Sheva</span><em>→</em><span id="seaStep">Sea</span><em>→</em><span>Felixstowe / Melbourne</span></div>
+<div id="wc"></div>
+<ul class="tight">
+<li><b>Risks:</b> Red Sea rerouting, PVC resin and rupee swings, peak-season freight, dependence on one buyer.</li>
+<li><b>Plan B:</b> shift volume to Ireland (India holds about 22% of imports), New Zealand and South Africa (9-11%); sell FOB so freight risk sits with the buyer.</li>
+<li><b>Phase 2:</b> Canada, once its duty for India is verified.</li></ul>
+</div></div>
+<div class="src">Sources: India-UK CETA in force 15 Jul 2026; Australia-India ECTA (DFAT); Australian tariff 5%; UK MFN 2.0% and EU 2.7% (secondary tariff databases); US HTS 9506.62 free plus Section 301 10% on India from 24 Jul 2026. Rival preferences and the NTM list are indicative: confirm on MacMap and UNCTAD TRAINS before submission.</div>
+</section>
+</main>
+
+<aside class="sum" aria-live="polite"><h3>Plan summary</h3>
+<dl id="sum"></dl></aside>
+</div>
+<footer>Built for the Trade Analytics individual assignment. Numbers recalculate in your browser; nothing is sent anywhere. The page URL stores your inputs, so you can share a scenario by copying the link. Defaults reproduce the figures in the business deck.</footer>
+
+<script>
+const D={"years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "world": [1219848, 1178361, 1246888, 1155670, 960499, 1062332, 1485789, 1497291, 1506164, 1440819], "markets": [{"name": "United States", "series": [248301, 233245, 226345, 223034, 213654, 211943, 359255, 302861, 287775, 275603], "imp24": 287775, "imp25": 275603, "imp20": 213654, "uv": 3.94, "indVal": 2501.55, "indQty": 251715}, {"name": "Germany", "series": [108084, 88736, 89604, 87290, 81053, 85298, 130252, 114806, 133055, 128838], "imp24": 133055, "imp25": 128838, "imp20": 81053, "uv": 5.37, "indVal": 347.47, "indQty": 124301}, {"name": "France", "series": [79427, 72476, 81457, 68249, 57349, 77685, 91540, 89362, 96113, 85950], "imp24": 96113, "imp25": 85950, "imp20": 57349, "uv": 5.01, "indVal": 509.93, "indQty": 165352}, {"name": "United Kingdom", "series": [59703, 57780, 53850, 59157, 46822, 45494, 71059, 59389, 58780, 61033], "imp24": 58780, "imp25": 61033, "imp20": 46822, "uv": 5.37, "indVal": 4133.09, "indQty": 1183300}, {"name": "Spain", "series": [50896, 43773, 44866, 37911, 33437, 39304, 63090, 65325, 62092, 61974], "imp24": 62092, "imp25": 61974, "imp20": 33437, "uv": 5.01, "indVal": 0, "indQty": 0}, {"name": "Italy", "series": [37386, 32738, 30334, 30701, 23925, 31637, 43267, 49642, 58030, 45889], "imp24": 58030, "imp25": 45889, "imp20": 23925, "uv": 5.37, "indVal": 639.08, "indQty": 152080}, {"name": "Netherlands", "series": [32388, 23285, 28555, 21767, 27051, 30616, 33783, 39151, 42431, 40615], "imp24": 42431, "imp25": 40615, "imp20": 27051, "uv": 5.35, "indVal": 0, "indQty": 0}, {"name": "Mexico", "series": [36201, 35635, 32190, 21570, 14088, 12624, 28222, 39530, 41487, 38239], "imp24": 41487, "imp25": 38239, "imp20": 14088, "uv": 5.37, "indVal": 0, "indQty": 0}, {"name": "Poland", "series": [16533, 13393, 21020, 12610, 15241, 22007, 26022, 32830, 35318, 37134], "imp24": 35318, "imp25": 37134, "imp20": 15241, "uv": 5.01, "indVal": 0, "indQty": 0}, {"name": "Australia", "series": [24484, 23763, 25675, 21780, 19516, 26149, 33457, 35871, 30934, 29888], "imp24": 30934, "imp25": 29888, "imp20": 19516, "uv": 3.76, "indVal": 3266.98, "indQty": 875944}, {"name": "Canada", "series": [20583, 19895, 19646, 19636, 15461, 20108, 27123, 29948, 30135, 34498], "imp24": 30135, "imp25": 34498, "imp20": 15461, "uv": 6.03, "indVal": 0, "indQty": 0}, {"name": "Türkiye", "series": [17693, 15859, 13948, 14060, 13640, 8480, 16290, 27084, 23970, 25204], "imp24": 23970, "imp25": 25204, "imp20": 13640, "uv": 5.35, "indVal": 350.41, "indQty": 99776}], "extra": [{"name": "Ireland", "imp24": 10008, "indVal": 2242.65, "indQty": 506909}, {"name": "South Africa", "imp24": 12273, "indVal": 1099.17, "indQty": 362441}, {"name": "New Zealand", "imp24": 5920, "indVal": 628.28, "indQty": 176126}, {"name": "United Arab Emirates", "imp24": 25283, "indVal": 436.73, "indQty": 242229}], "indiaImports": [3948, 4617, 5681, 4956, 3643, 4878, 7427, 17460, 9207, 6701]};
+// Shared model: used by the prototype (inlined) and the deck builder (require)
+const CAP_G=0.15, CAP_S=0.10;
+function prepMarkets(D){
+  return D.markets.map(m=>{
+    const cagr=Math.pow(m.imp25/m.imp20,1/5)-1;
+    const share=m.indVal/m.imp24;
+    return Object.assign({},m,{cagr,share});
+  });
+}
+function scoreMarkets(ms,w){
+  const g=ms.map(m=>Math.min(m.cagr,CAP_G)), s=ms.map(m=>Math.min(m.share,CAP_S));
+  const col={size:ms.map(m=>m.imp25),g,uv:ms.map(m=>m.uv),s};
+  const nm=a=>{const lo=Math.min(...a),hi=Math.max(...a);return a.map(v=>(v-lo)/(hi-lo));};
+  const N={size:nm(col.size),g:nm(col.g),uv:nm(col.uv),s:nm(col.s)};
+  const tot=(w[0]+w[1]+w[2]+w[3])||1;
+  return ms.map((m,i)=>Object.assign({},m,{n:[N.size[i],N.g[i],N.uv[i],N.s[i]],score:100*(w[0]*N.size[i]+w[1]*N.g[i]+w[2]*N.uv[i]+w[3]*N.s[i])/tot}))
+           .sort((a,b)=>b.score-a.score);
+}
+function plan(i,sel,tdShare){
+  // sel: [{name,imp25,wgt}] chosen markets with volume weights summing to 1
+  const sold=i.unitsWeek*i.weeks*i.sell/100;
+  const price=i.price, vc=i.cost, comm=i.comm/100;
+  const unitMargin=price*(1-comm)-vc;
+  const revenue=sold*price;
+  const varCost=sold*vc, commCost=revenue*comm;
+  const profit=sold*unitMargin-i.fixed;
+  const beUnits=unitMargin>0?i.fixed/unitMargin:Infinity;
+  const beRev=beUnits*price;
+  const target=sel.reduce((a,m)=>a+m.imp25,0)*1000;
+  const topDown=target*tdShare/100;
+  return {sold,revenue,varCost,commCost,unitMargin,profit,beUnits,beRev,target,topDown,capacity:i.unitsWeek*i.weeks,
+          margin:revenue?profit/revenue:0};
+}
+function scenarios(i,sel,td,st){
+  const mk=(name,desc,f)=>{const j=Object.assign({},i);f(j);const r=plan(j,sel,td);return {name,desc,profit:r.profit,revenue:r.revenue,sold:r.sold,be:r.beUnits,price:j.price,cost:j.cost};};
+  return [
+   mk('Base case','As planned',j=>{}),
+   mk('Price −'+st.price+'%','Buyer pressure / China undercutting',j=>{j.price=i.price*(1-st.price/100);}),
+   mk('Volume −'+st.vol+'%','Wet summer / late season, slow sell-through',j=>{j.sell=i.sell*(1-st.vol/100);}),
+   mk('Cost +'+st.cost+'%','PVC resin, labour, rupee shift',j=>{j.cost=i.cost*(1+st.cost/100);}),
+   mk('Freight shock +$'+st.freight.toFixed(2),'Red Sea / Cape rerouting, peak-season rates',j=>{j.cost=i.cost+st.freight;}),
+   mk('Worst case','Price, volume and cost shocks together',j=>{j.price=i.price*(1-st.price/100);j.sell=i.sell*(1-st.vol/100);j.cost=i.cost*(1+st.cost/100);})
+  ];
+}
+const DEFAULTS={w:[25,20,20,35],unitsWeek:5000,weeks:40,sell:85,price:3.5,cost:2.45,comm:2,fixed:82000,topN:2,td:0.7,
+  st:{price:10,vol:30,cost:10,freight:0.25}};
+
+const MS=prepMarkets(D);
+const TAR={
+ 'United Kingdom':{mfn:2.0,ind:0,fta:'India-UK CETA (in force 15 Jul 2026)',rc:'2.0% MFN',rp:'≤2.0% (DCTS)'},
+ 'Australia':{mfn:5.0,ind:0,fta:'Australia-India ECTA (since Dec 2022)',rc:'0% (ChAFTA)',rp:'5% MFN'},
+ 'United States':{mfn:0,ind:10,extra:true,fta:'0% MFN + 10% Section 301 (from 24 Jul 2026)',rc:'0% MFN + US surcharges',rp:'0% MFN + US surcharges'},
+ 'Germany':{mfn:2.7,ind:2.7,fta:'EU-India FTA concluded Jan 2026, not yet in force'},'France':{mfn:2.7,ind:2.7,fta:'EU-India FTA concluded Jan 2026, not yet in force'},
+ 'Italy':{mfn:2.7,ind:2.7,fta:'EU-India FTA concluded Jan 2026, not yet in force'},'Spain':{mfn:2.7,ind:2.7,fta:'EU-India FTA concluded Jan 2026, not yet in force'},
+ 'Netherlands':{mfn:2.7,ind:2.7,fta:'EU-India FTA concluded Jan 2026, not yet in force'},'Poland':{mfn:2.7,ind:2.7,fta:'EU-India FTA concluded Jan 2026, not yet in force'},
+ 'Canada':{mfn:5,ind:5,assumed:true,fta:'No India FTA in force; duty NOT verified (5% placeholder)'},'Mexico':{mfn:5,ind:5,assumed:true,fta:'No India FTA in force; duty NOT verified (5% placeholder)'},
+ 'Türkiye':{mfn:5,ind:5,assumed:true,fta:'No India FTA in force; duty NOT verified (5% placeholder)'}};
+const ENTRY={pl:{n:'Private label / OEM (FOB)',pm:1,c:0,f:0,h:'Importer brands and sells; lowest cost and risk, thinnest margin. Base plan.'},dist:{n:'Own brand via distributor',pm:1.08,c:3,f:12000,h:'Price +8%, distributor margin +3 points, +$12k fixed for brand, catalogue and trade fairs.'},amz:{n:'Own brand on Amazon',pm:1.35,c:15,f:30000,h:'Price +35%, platform fees +15 points, +$30k fixed for listing, ads, compliance and returns.'}};
+const SETS=[['Base (your sliders)',null],['Equal 25/25/25/25',[25,25,25,25]],['Size-heavy 45/15/15/25',[45,15,15,25]],['Growth-heavy 20/40/15/25',[20,40,15,25]],['Price-heavy 20/20/40/20',[20,20,40,20]],['Foothold-heavy 15/15/20/50',[15,15,20,50]]];
+const RIV=[['China',876549,637072000,0.229],['Pakistan',248108,53907700,0.282],['Thailand',81434,null,0.163],['Germany',118371,51095100,null],['India',21054,6174560,null]];
+const BASE={w:[25,20,20,35],unitsWeek:5000,weeks:40,sell:85,price:3.5,cost:2.45,comm:2,fixed:82000,topN:2,td:0.7,
+ st:{price:10,vol:30,cost:10,freight:0.25},up:{price:5,sell:10,cost:5},absorb:50,fta:1,route:25,entry:'pl',
+ ix:21054.13,wx:1690000,it:437400,wt:24430000};
+let S=JSON.parse(JSON.stringify(BASE));
+const $=id=>document.getElementById(id);
+const nf=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=n=>{const a=Math.abs(n),s=n<0?'−':'';return a>=1e6?s+'$'+(a/1e6).toFixed(2)+'M':a>=1e3?s+'$'+Math.round(a/1e3).toLocaleString('en-US')+'k':s+'$'+Math.round(a)};
+const usd2=n=>'$'+Number(n).toFixed(2);
+const pct=(n,d=1)=>(n*100).toFixed(d)+'%';
+const cls=n=>n<0?'neg':'pos';
+
+/* ---------- controls wiring ---------- */
+const sliders={w0:v=>S.w[0]=v,w1:v=>S.w[1]=v,w2:v=>S.w[2]=v,w3:v=>S.w[3]=v,topN:v=>S.topN=v,unitsWeek:v=>S.unitsWeek=v,weeks:v=>S.weeks=v,months:v=>S.weeks=Math.max(8,Math.min(52,Math.round(v*4.345))),sell:v=>S.sell=v,td:v=>S.td=v,
+ price:v=>S.price=v,cost:v=>S.cost=v,comm:v=>S.comm=v,fixed:v=>S.fixed=v,st_price:v=>S.st.price=v,st_vol:v=>S.st.vol=v,st_cost:v=>S.st.cost=v,st_fr:v=>S.st.freight=v,
+ up_price:v=>S.up.price=v,up_sell:v=>S.up.sell=v,up_cost:v=>S.up.cost=v,absorb:v=>S.absorb=v};
+const getters={w0:()=>S.w[0],w1:()=>S.w[1],w2:()=>S.w[2],w3:()=>S.w[3],topN:()=>S.topN,unitsWeek:()=>S.unitsWeek,weeks:()=>S.weeks,months:()=>+(S.weeks/4.345).toFixed(1),sell:()=>S.sell,td:()=>S.td,price:()=>S.price,cost:()=>S.cost,comm:()=>S.comm,fixed:()=>S.fixed,
+ st_price:()=>S.st.price,st_vol:()=>S.st.vol,st_cost:()=>S.st.cost,st_fr:()=>S.st.freight,up_price:()=>S.up.price,up_sell:()=>S.up.sell,up_cost:()=>S.up.cost,absorb:()=>S.absorb};
+const fmts={w0:v=>v,w1:v=>v,w2:v=>v,w3:v=>v,topN:v=>v+(v>1?' markets':' market'),unitsWeek:v=>nf(v),weeks:v=>v+' weeks',months:v=>Number(v).toFixed(1)+' months',sell:v=>v+'%',td:v=>Number(v).toFixed(2)+'%',price:usd2,cost:usd2,comm:v=>v+'%',fixed:v=>'$'+nf(v),
+ st_price:v=>'−'+v+'%',st_vol:v=>'−'+v+'%',st_cost:v=>'+'+v+'%',st_fr:v=>'+'+usd2(v),up_price:v=>'+'+v+'%',up_sell:v=>'+'+v+' pts',up_cost:v=>'−'+v+'%',absorb:v=>v+'%'};
+Object.keys(sliders).forEach(id=>{const el=$(id);el.addEventListener('input',()=>{sliders[id](parseFloat(el.value));update();});});
+[['i_ix','ix'],['i_wx','wx'],['i_it','it'],['i_wt','wt']].forEach(([id,k])=>$(id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){S[k]=v;update();}}));
+$('fta').addEventListener('change',e=>{S.fta=+e.target.value;update();});
+$('route').addEventListener('change',e=>{S.route=+e.target.value;update();});
+$('entry').addEventListener('change',e=>{S.entry=e.target.value;update();});
+$('reset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(BASE));syncInputs();update();});
+function syncInputs(){Object.keys(getters).forEach(id=>{$(id).value=getters[id]();});
+ $('i_ix').value=S.ix;$('i_wx').value=S.wx;$('i_it').value=S.it;$('i_wt').value=S.wt;$('fta').value=S.fta;$('route').value=S.route;$('entry').value=S.entry;}
+
+/* ---------- helpers ---------- */
+function nice(x){const e=Math.pow(10,Math.floor(Math.log10(x)));const f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e;}
+function lineChart(series,opts){ // series:[{name,color,pts:[v..]}], x labels years
+ const W=720,H=opts.h||200,L=44,R=14,T=12,B=26;const yrs=D.years;
+ const all=series.flatMap(s=>s.pts.filter(v=>v!=null));const mx=nice(Math.max(...all)*1.02),mn=0;
+ const X=i=>L+(W-L-R)*i/(yrs.length-1),Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+ let g='';for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3ebef"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12.5" fill="#5e7080">${opts.fmt?opts.fmt(v):Math.round(v)}</text>`;}
+ yrs.forEach((y,i)=>{if(i%1===0)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12.5" fill="#5e7080">${y}</text>`;});
+ series.forEach(s=>{let d='';s.pts.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);});g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const li=s.pts.length-1;if(s.pts[li]!=null)g+=`<circle cx="${X(li)}" cy="${Y(s.pts[li])}" r="3.5" fill="${s.color}"/>`;});
+ const leg=series.map(s=>`<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px;font-size:12px"><i style="width:14px;height:3px;background:${s.color};display:inline-block"></i>${s.name}</span>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.label}">${g}</svg><div>${leg}</div>`;}
+function beChart(P,inp){const price=inp.price,cm=inp.comm/100; // revenue vs cost
+ const W=720,H=230,L=52,R=14,T=12,B=28;const maxU=Math.max(P.capacity,P.sold*1.05,1);
+ const costAt=u=>inp.fixed+(inp.cost+cm*price)*u, revAt=u=>price*u;
+ const mxY=nice(Math.max(revAt(maxU),costAt(maxU))*1.02);
+ const X=u=>L+(W-L-R)*u/maxU,Y=v=>T+(H-T-B)*(1-v/mxY);
+ let g='';for(let k=0;k<=4;k++){const v=mxY*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3ebef"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12.5" fill="#5e7080">${usd(v)}</text>`;}
+ for(let k=0;k<=4;k++){const u=maxU*k/4;g+=`<text x="${X(u)}" y="${H-8}" text-anchor="middle" font-size="12.5" fill="#5e7080">${nf(u/1000)}k</text>`;}
+ g+=`<path d="M${X(0)} ${Y(revAt(0))}L${X(maxU)} ${Y(revAt(maxU))}" stroke="#0e7c86" stroke-width="2.5" fill="none"/>`;
+ g+=`<path d="M${X(0)} ${Y(costAt(0))}L${X(maxU)} ${Y(costAt(maxU))}" stroke="#e8553a" stroke-width="2.5" fill="none"/>`;
+ g+=`<line x1="${X(P.sold)}" x2="${X(P.sold)}" y1="${T}" y2="${H-B}" stroke="#12263a" stroke-dasharray="4 4"/><text x="${X(P.sold)-4}" y="${T+10}" text-anchor="end" font-size="12.5" fill="#12263a">planned sales</text>`;
+ if(isFinite(P.beUnits)&&P.beUnits<=maxU)g+=`<circle cx="${X(P.beUnits)}" cy="${Y(revAt(P.beUnits))}" r="5" fill="#f2b134" stroke="#12263a"/><text x="${X(P.beUnits)+8}" y="${Y(revAt(P.beUnits))+16}" font-size="12.5" fill="#12263a">break-even ${nf(P.beUnits)}</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Break-even chart">${g}</svg><div><span style="font-size:12px"><b style="color:#0e7c86">━</b> Revenue &nbsp; <b style="color:#e8553a">━</b> Total cost (fixed + variable + commission)</span></div>`;}
+function dutyOf(m){const t=TAR[m.name]||{ind:5,mfn:5};let d=t.ind;if(!S.fta&&(m.name==='United Kingdom'||m.name==='Australia'))d=t.mfn;return d;}
+
+/* ---------- main update ---------- */
+function update(){
+ Object.keys(getters).forEach(id=>{const o=$('o_'+id);if(o)o.textContent=fmts[id](getters[id]());});
+ if(document.activeElement.id!=='months')$('months').value=getters.months();if(document.activeElement.id!=='weeks')$('weeks').value=S.weeks;
+ $('months').textContent='≈ '+(S.weeks/4.345).toFixed(1)+' months of supply';
+ const sw=S.w[0]+S.w[1]+S.w[2]+S.w[3]||1;[0,1,2,3].forEach(i=>{$('o_w'+i).textContent=S.w[i]+' pts = '+Math.round(100*S.w[i]/sw)+'% of score';});
+ const ranked=scoreMarkets(MS,S.w);
+ const sel0=ranked.slice(0,S.topN),tw=sel0.reduce((a,m)=>a+m.imp25,0);
+ const sel=sel0.map(m=>({name:m.name,imp25:m.imp25,uv:m.uv,wgt:m.imp25/tw,duty:dutyOf(m)}));
+ const dutyW=sel.reduce((a,m)=>a+m.wgt*m.duty,0);
+ const E=ENTRY[S.entry];
+ const priceEff=S.price*E.pm*(1-S.absorb/100*dutyW/100);
+ const inp={unitsWeek:S.unitsWeek,weeks:S.weeks,sell:S.sell,price:priceEff,cost:S.cost,comm:S.comm+E.c,fixed:S.fixed+E.f};
+ const P=plan(inp,sel,S.td);
+ const sc=scenarios(inp,sel,S.td,S.st);
+ const best=(()=>{const j=Object.assign({},inp);j.price=inp.price*(1+S.up.price/100);j.sell=Math.min(100,inp.sell+S.up.sell);j.cost=inp.cost*(1-S.up.cost/100);const r=plan(j,sel,S.td);return {name:'Best case',desc:'Optimistic inputs',profit:r.profit,revenue:r.revenue,sold:r.sold,be:r.beUnits};})();
+ const all=[best].concat(sc);
+ const worst=sc[5];
+
+ /* step 1 */
+ const wl=D.world;
+ $('s1k').innerHTML=[['US$'+nf(wl[9]/1000)+'M','world imports 2025'],[pct(Math.pow(wl[9]/wl[4],.2)-1)+' a yr','growth 2020-25'],['US$'+nf(wl[8]/1000)+'M','world imports 2024 (peak area)']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('worldtrend').innerHTML=lineChart([{name:'World imports of HS 950662 (US$ million)',color:'#0e7c86',pts:wl.map(v=>v/1000)}],{h:170,label:'World imports trend',fmt:v=>Math.round(v)});
+ /* step 2 */
+ const rca=(S.ix/S.it/1000)/(S.wx/S.wt/1000);
+ const sh=S.ix/S.wx;
+ $('s2k').innerHTML=`<div class="kpi ${rca>=1?'good':'bad'}"><b>${rca.toFixed(2)}</b><span>RCA (India)</span></div><div class="kpi"><b>${pct(sh,2)}</b><span>India share of world exports</span></div><div class="kpi"><b>${usd2(21054.13*1000/6174560)}</b><span>India unit value vs world avg $1.80</span></div>`;
+ const best2=MS.map(m=>({n:m.name,s:m.share})).filter(x=>['United Kingdom','Australia'].includes(x.n));
+ const localMax=Math.max(...ranked.slice(0,S.topN).map(m=>m.share));
+ const prio=rca>=1?1:(localMax>=2*sh?2:3);
+ const ptxt={1:'<b>Priority 1 export (RCA ≥ 1).</b> India is more export-specialised in this product than the world average: lead with volume in the largest markets.',2:`<b>Priority 2 export.</b> No global comparative advantage (RCA &lt; 1), but India already holds ${pct(MS.find(m=>m.name==='United Kingdom').share)} of UK, ${pct(MS.find(m=>m.name==='Australia').share)} of Australian and about 22% of Irish imports, many times its ${pct(sh,2)} world share. Selective, preference-led entry.`,3:'<b>Priority 3 export.</b> RCA &lt; 1 and no local foothold in the chosen markets. Treat as opportunistic; do not commit fixed costs without pre-orders.'};
+ $('s2v').innerHTML=`<div class="callout ${prio===1?'ok':prio===2?'warn':'bad'}">${ptxt[prio]}</div>`;
+ window._prio=prio;
+ $('rivals').innerHTML='<tr><th>Exporter</th><th>Exports 2024 (US$M)</th><th>Unit value ($/ball)</th><th>Similarity to India</th></tr>'+
+  RIV.map(r=>`<tr${r[0]==='India'?' class="pick"':''}><td><b>${r[0]}</b></td><td>${nf(r[1]/1000,1)}</td><td>${r[2]?usd2(r[1]*1000/r[2]):'n/a'}</td><td>${r[3]!=null?r[3].toFixed(2):'—'}</td></tr>`).join('');
+ /* step 3 */
+ $('rank').innerHTML='<tr><th>#</th><th>Market</th><th>Imports 2025 (US$M)</th><th>Growth 20-25</th><th>$/ball</th><th>India share</th><th>Score</th><th></th></tr>'+
+  ranked.map((m,i)=>`<tr class="${i<S.topN?'pick':''}"><td>${i+1}</td><td><b>${m.name}</b>${i<5?' <span title="Shortlist of 5" style="color:#e8553a">★</span>':''}</td><td>${nf(m.imp25/1000,1)}</td><td>${pct(m.cagr)}</td><td>${m.uv.toFixed(2)}</td><td>${pct(m.share)}</td><td><b>${m.score.toFixed(1)}</b></td><td style="width:120px"><div class="bar"><i style="width:${m.score}%"></i></div></td></tr>`).join('');
+ const top5=ranked.slice(0,5).map(m=>m.name);
+ let rh='<tr><th>Weight set</th>'+top5.map(n=>`<th>${n==='United Kingdom'?'UK':n}</th>`).join('')+'</tr>';
+ const winners=[];
+ SETS.forEach(([l,w])=>{const rr=scoreMarkets(MS,w||S.w);const rk={};rr.forEach((m,i)=>rk[m.name]=i+1);winners.push(rr[0].name);
+  rh+=`<tr><td>${l}</td>`+top5.map(n=>`<td style="${rk[n]===1?'background:#d6efe2;font-weight:700':rk[n]<=3?'background:#eaf6ef':''}">${rk[n]}</td>`).join('')+'</tr>';});
+ $('robust').innerHTML=rh;
+ const lead=ranked[0].name;const holds=winners.filter(n=>n===lead).length;
+ $('robnote').innerHTML=holds===SETS.length?`<div class="callout ok"><b>Robust:</b> ${lead} ranks first under all ${SETS.length} weight sets.</div>`:
+  `<div class="callout warn"><b>Partly robust:</b> ${lead} ranks first under ${holds} of ${SETS.length} weight sets. Other winners: ${[...new Set(winners.filter(n=>n!==lead))].join(', ')}. Check the access gate in step 6 (duty, FTA, existing India share) before committing.</div>`;
+ $('chosen').innerHTML=`<div class="callout info"><b>Chosen market${sel.length>1?'s':''}:</b> ${sel.map(m=>`${m.name} (${Math.round(m.wgt*100)}% of volume)`).join(' + ')}<br><span class="note">Top ${S.topN} by weighted score (★ in the table marks the shortlist of 5). India's duty there: ${sel.map(m=>m.name+' '+nf(m.duty,1)+'%').join(', ')}.</span></div>`;
+ $('trend').innerHTML=lineChart(sel.map((m,i)=>({name:m.name,color:['#0e7c86','#e8553a','#5b7c99'][i],pts:MS.find(x=>x.name===m.name).series.map(v=>v==null?null:v/1000)})),{h:190,label:'Imports of chosen markets',fmt:v=>Math.round(v)});
+ /* step 4 */
+ const gap=(P.revenue-P.topDown)/P.topDown;const ok=Math.abs(gap)<=0.25;
+ $('s4k').innerHTML=`<div class="kpi"><b>${nf(P.capacity)}</b><span>capacity (balls a year)</span></div><div class="kpi"><b>${nf(P.sold)}</b><span>balls sold</span></div><div class="kpi"><b>${usd(P.revenue)}</b><span>bottom-up revenue</span></div><div class="kpi"><b>${usd(P.topDown)}</b><span>top-down (${Number(S.td).toFixed(2)}% of ${usd(P.target)})</span></div>`;
+ $('s4v').innerHTML=`<div class="callout ${ok?'ok':(Math.abs(gap)<=0.5?'warn':'bad')}"><b>${ok?'Consistent.':'Gap to explain.'}</b> Bottom-up is ${pct(Math.abs(gap))} ${gap<0?'below':'above'} top-down. Our sales equal ${pct(P.revenue/(P.target),2)} of target-market imports and ${nf(P.sold/sel.reduce((a,m)=>a+m.imp25*1000/m.uv,0)*100,2)}% of their import volume (items).${ok?'':' Adjust capacity or the realistic share until they reconcile.'}</div>`;
+ $('split').innerHTML='<tr><th>Market</th><th>Share of volume</th><th>Balls</th><th>Revenue</th><th>Market imports 2025</th><th>Our share of imports</th></tr>'+
+  sel.map(m=>`<tr><td><b>${m.name}</b></td><td>${Math.round(m.wgt*100)}%</td><td>${nf(m.wgt*P.sold)}</td><td>${usd(m.wgt*P.revenue)}</td><td>${usd(m.imp25*1000)}</td><td>${pct(m.wgt*P.revenue/(m.imp25*1000),2)}</td></tr>`).join('')+
+  `<tr class="tot"><td>Total</td><td>100%</td><td>${nf(P.sold)}</td><td>${usd(P.revenue)}</td><td>${usd(P.target)}</td><td>${pct(P.revenue/P.target,2)}</td></tr>`;
+ /* step 5 */
+  $('pricehint').textContent=(priceEff!==S.price?`Effective price after duty absorption: ${usd2(priceEff)}. `:'')+'Benchmark: India\'s 2024 average export value $3.41; to UK $3.49, to Australia $3.73.';
+ $('s5k').innerHTML=`<div class="kpi"><b>${usd(P.revenue)}</b><span>revenue</span></div><div class="kpi ${P.profit<0?'bad':'good'}"><b>${usd(P.profit)}</b><span>profit (${pct(P.margin)} margin)</span></div><div class="kpi"><b>${usd2(P.unitMargin)}</b><span>contribution per ball</span></div><div class="kpi"><b>${isFinite(P.beUnits)?nf(P.beUnits):'never'}</b><span>break-even balls${isFinite(P.beUnits)?' ('+Math.round(100*P.beUnits/Math.max(P.sold,1))+'% of plan)':''}</span></div>`;
+ $('be').innerHTML=beChart(P,inp);
+ const ext=all.map(x=>x.profit),mxA=Math.max(...ext.map(Math.abs),1);
+ $('scen').innerHTML=all.map(x=>{const w=Math.abs(x.profit)/mxA*48;const left=x.profit>=0?50:50-w;return `<div class="scen"><div><b>${x.name}</b><br><small style="color:#5e7080">${x.desc}</small></div><div class="track"><i style="left:${left}%;width:${w}%;background:${x.profit<0?'#e8553a':(x.name==='Best case'?'#2e9e6a':(x.name==='Base case'?'#0e7c86':'#9fb8c6'))}"></i><u style="left:50%"></u></div><b class="${x.profit<0?'neg':''}" style="${x.profit<0?'color:#c93f26':''}">${usd(x.profit)}<br><small style="font-weight:400;color:#5e7080">rev ${usd(x.revenue)}</small></b></div>`;}).join('');
+ $('s5v').innerHTML=worst.profit<0?`<div class="callout bad"><b>Worst case loses ${usd(-worst.profit)}</b> (${pct(-worst.profit/inp.fixed,0)} of fixed costs) on revenue of ${usd(worst.revenue)}. Mitigate with pre-orders before moulds are cut and staged fixed spend.</div>`:`<div class="callout ok"><b>Worst case still earns ${usd(worst.profit)}</b> on revenue of ${usd(worst.revenue)}.</div>`;
+ /* verdict */
+ const singles=sc.slice(1,5).map(x=>x.profit);
+ const verdict=P.profit<=0?['bad','Not viable','Base case loses money. Raise price, cut cost or fixed costs, or add volume.']:(Math.min(...singles)<0?['warn','Fragile','Profitable in the base case, but at least one single shock turns it into a loss.']:(worst.profit<0?['ok','Viable, with a worst-case loss','Every single shock stays profitable; only the combined worst case loses money.']:['ok','Viable and resilient','Profitable even in the combined worst case.']));
+ $('verdict').innerHTML=`<div class="callout ${verdict[0]}"><b>Is it a true plan? ${verdict[1]}.</b> ${verdict[2]}</div>`;
+ $('entryhint').textContent=E.h;
+ /* step 6 */
+ const cycleDays=14+S.route+30;const wcap=S.unitsWeek*S.cost*cycleDays/7;
+ $('s6k').innerHTML=`<div class="kpi ${dutyW>0?'bad':'good'}"><b>${nf(dutyW,1)}%</b><span>India's weighted duty in chosen markets</span></div><div class="kpi"><b>${pct(S.absorb/100*dutyW/100,2)}</b><span>price cut to absorb duty</span></div><div class="kpi"><b>${cycleDays} days</b><span>order-to-cash (14 production + ${S.route} sea + 30 credit)</span></div>`;
+ const rowsT=sel.map(m=>{const t=TAR[m.name]||{};return `<tr><td><b>${m.name}</b></td><td>${t.mfn==null?'n/v':nf(t.mfn,1)+'%'}</td><td style="background:${m.duty>0?'#fde7e1':'#d6efe2'}"><b>${nf(m.duty,1)}%</b><br><small>${t.fta||''}</small></td><td>${t.rc||'n/a'}</td><td>${t.rp||'n/a'}</td></tr>`;}).join('');
+ $('tar').innerHTML='<tr><th>Chosen market</th><th>MFN duty</th><th>India (applied)</th><th>China</th><th>Pakistan</th></tr>'+rowsT;
+ const usRow=sel.some(m=>m.name==='United States');
+ $('s6v').innerHTML=(dutyW===0?`<div class="callout ok"><b>Door is open:</b> India pays 0% in every chosen market, so no price concession is needed against duty-free rivals.</div>`:`<div class="callout warn"><b>Tariff friction:</b> India pays ${nf(dutyW,1)}% on average. At ${S.absorb}% absorption the effective price falls from ${usd2(S.price)} to ${usd2(priceEff)}.${usRow?' The US also carries a proposed Section 301 rise to up to 25%.':''}</div>`);
+ $('seaStep').textContent='Sea ('+S.route+' days to UK; about 22 to Australia)';
+ $('wc').innerHTML=`<div class="callout info" style="margin:6px 0">Working capital tied up ≈ <b>${usd(wcap)}</b> (variable cost of ${cycleDays} days of output). Financing is not included in profit.</div>`;
+ /* summary */
+ const be=isFinite(P.beUnits)?nf(P.beUnits)+' balls':'none';
+ $('sum').innerHTML=`<dt>Chosen market</dt><dd>${sel.map(m=>m.name==='United Kingdom'?'UK':m.name).join(' + ')}</dd>
+ <dt>Volume sold</dt><dd>${nf(P.sold)} balls</dd><dt>Revenue</dt><dd>${usd(P.revenue)}</dd>
+ <dt>Profit</dt><dd class="${cls(P.profit)}">${usd(P.profit)}</dd><dt>Break-even</dt><dd>${be}</dd>
+ <dt>Break-even % of plan</dt><dd>${isFinite(P.beUnits)?Math.round(100*P.beUnits/Math.max(P.sold,1))+'%':'—'}</dd>
+ <hr style="grid-column:1/-1;width:100%"><dt>Best-case revenue</dt><dd>${usd(best.revenue)}</dd><dt>Best-case profit</dt><dd class="${cls(best.profit)}">${usd(best.profit)}</dd>
+ <dt>Worst-case profit</dt><dd class="${cls(worst.profit)}">${usd(worst.profit)}</dd><dt>Worst-case revenue</dt><dd>${usd(worst.revenue)}</dd>
+ <hr style="grid-column:1/-1;width:100%"><dt>Entry mode</dt><dd>${E.n}</dd><dt>Plan verdict</dt><dd><span class="pill ${verdict[0]==='ok'?'g':verdict[0]==='warn'?'a':'r'}">${verdict[1].split(',')[0]}</span></dd><dt>Export priority</dt><dd>Priority ${prio}</dd><dt>Top-down check</dt><dd><span class="pill ${ok?'g':(Math.abs(gap)<=.5?'a':'r')}">${ok?'consistent':'gap '+pct(Math.abs(gap),0)}</span></dd>
+ <dt>India duty (weighted)</dt><dd>${nf(dutyW,1)}%</dd><dt>RCA</dt><dd>${rca.toFixed(2)}</dd>`;
+}
+const _u=update;update=function(){_u();try{history.replaceState(null,'','#'+btoa(encodeURIComponent(JSON.stringify(S))));}catch(e){}};
+/* nav highlight */
+const secs=[...document.querySelectorAll('section.step')],links=[...document.querySelectorAll('nav.steps a')];
+function onScroll(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)cur=i;});links.forEach((a,i)=>a.classList.toggle('on',i===cur));}
+addEventListener('scroll',onScroll,{passive:true});
+try{if(location.hash.length>2){const o=JSON.parse(decodeURIComponent(atob(location.hash.slice(1))));S=Object.assign(JSON.parse(JSON.stringify(BASE)),o);}}catch(e){}
+syncInputs();update();onScroll();
+</script>
+</body>
+</html>
